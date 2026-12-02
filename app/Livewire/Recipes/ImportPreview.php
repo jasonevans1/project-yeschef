@@ -7,6 +7,7 @@ namespace App\Livewire\Recipes;
 use App\Enums\MealType;
 use App\Enums\MeasurementUnit;
 use App\Models\Ingredient;
+use App\Models\Recipe;
 use App\Services\IngredientCategorizationService;
 use App\Services\QuantityFormatter;
 use App\Services\RecipeImporter\IngredientParser;
@@ -48,9 +49,11 @@ class ImportPreview extends Component
     #[Validate('nullable|string|in:easy,medium,hard')]
     public ?string $difficulty = null;
 
+    /** @var array<int, string> */
     #[Validate('nullable|array')]
     public array $dietary_tags = [];
 
+    /** @var array<int, array{ingredient_name: string, quantity: float|string|null, unit: string|null, notes: string|null}> */
     #[Validate('required|array|min:1')]
     public array $ingredients = [];
 
@@ -128,7 +131,10 @@ class ImportPreview extends Component
 
         try {
             DB::transaction(function () use ($categorizationService) {
-                $recipe = auth()->user()->recipes()->create([
+                $userId = (int) auth()->id();
+
+                $recipe = Recipe::query()->create([
+                    'user_id' => $userId,
                     'name' => $this->name,
                     'description' => $this->description,
                     'prep_time' => $this->prep_time,
@@ -150,7 +156,7 @@ class ImportPreview extends Component
 
                     $ingredient = Ingredient::firstOrCreate(
                         ['name' => strtolower(trim($ingredientData['ingredient_name']))],
-                        ['category' => $categorizationService->resolve($ingredientData['ingredient_name'], auth()->id())]
+                        ['category' => $categorizationService->resolve($ingredientData['ingredient_name'], $userId)]
                     );
 
                     if (in_array($ingredient->id, $addedIngredientIds, true)) {
@@ -222,7 +228,7 @@ class ImportPreview extends Component
     private function parseIngredientQuantities(): void
     {
         foreach ($this->ingredients as $index => $ingredient) {
-            if (! isset($ingredient['quantity']) || $ingredient['quantity'] === null || $ingredient['quantity'] === '') {
+            if (! isset($ingredient['quantity']) || $ingredient['quantity'] === '') {
                 continue;
             }
 
@@ -245,7 +251,7 @@ class ImportPreview extends Component
                 $this->addError("ingredients.{$index}.ingredient_name", 'Ingredient name is required.');
             }
 
-            if (isset($ingredient['quantity']) && $ingredient['quantity'] !== null && $ingredient['quantity'] <= 0) {
+            if (isset($ingredient['quantity']) && $ingredient['quantity'] <= 0) {
                 $this->addError("ingredients.{$index}.quantity", 'Quantity must be a number or fraction (e.g. 1/2, 1 1/2).');
             }
         }
