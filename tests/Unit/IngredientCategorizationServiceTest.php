@@ -237,3 +237,29 @@ it('never matches a user template stored under user id zero when resolving with 
     expect((new IngredientCategorizationService)->resolve('zyzzyva extract', 0))->toBe(IngredientCategory::OTHER)
         ->and((new IngredientCategorizationService)->resolve('zyzzyva extract'))->toBe(IngredientCategory::OTHER);
 });
+
+it('resolves each keyword to its category', function (string $keyword, string $category) {
+    $service = new IngredientCategorizationService;
+
+    expect($service->resolve($keyword)->value)->toBe($category);
+})->with(function () {
+    $map = [
+        'wine-beer-and-spirits' => ['wine', 'beer', 'spirits', 'liquor', 'whiskey', 'vodka', 'rum'],
+        'beverages' => ['juice', 'soda', 'water', 'coffee', 'tea'],
+        'produce' => ['lettuce', 'tomato', 'onion', 'garlic', 'pepper', 'carrot', 'celery', 'potato', 'spinach', 'broccoli', 'cucumber', 'apple', 'banana', 'orange', 'lemon', 'lime', 'herb', 'basil', 'parsley', 'cilantro'],
+        'dairy' => ['milk', 'cheese', 'butter', 'cream', 'yogurt', 'sour cream', 'ricotta', 'mozzarella', 'parmesan', 'cheddar'],
+        'meat' => ['chicken', 'beef', 'pork', 'turkey', 'lamb', 'bacon', 'sausage', 'ground beef'],
+        'seafood' => ['fish', 'salmon', 'tuna', 'shrimp', 'crab', 'lobster', 'cod', 'tilapia'],
+        'bakery' => ['bread', 'bun', 'roll', 'tortilla', 'pita', 'bagel'],
+        'cooking-and-baking' => ['flour', 'sugar', 'salt', 'oil', 'olive oil', 'vinegar', 'spice', 'cumin', 'paprika', 'oregano'],
+        'grains-and-pasta' => ['rice', 'pasta', 'beans'],
+        'soups-and-canned-goods' => ['sauce'],
+        'frozen' => ['frozen'],
+    ];
+
+    foreach ($map as $category => $keywords) {
+        foreach ($keywords as $keyword) {
+            yield $keyword => [$keyword, $category];
+        }
+    }
+});
