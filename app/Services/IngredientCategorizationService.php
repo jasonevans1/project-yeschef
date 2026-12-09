@@ -12,9 +12,11 @@ class IngredientCategorizationService
      * Keyword map for category resolution.
      * Wine/beer are mapped to WINE_BEER_AND_SPIRITS (not BEVERAGES).
      *
-     * @var array<string, string[]>
+     * Keywords match whole words, allowing a plural "s"/"es" suffix.
+     *
+     * @var array<string, list<string>>
      */
-    private array $categoryKeywords = [
+    private const CATEGORY_KEYWORDS = [
         'wine-beer-and-spirits' => ['wine', 'beer', 'spirits', 'liquor', 'whiskey', 'vodka', 'rum'],
         'beverages' => ['juice', 'soda', 'water', 'coffee', 'tea'],
         'produce' => ['lettuce', 'tomato', 'onion', 'garlic', 'pepper', 'carrot', 'celery', 'potato', 'spinach', 'broccoli', 'cucumber', 'apple', 'banana', 'orange', 'lemon', 'lime', 'herb', 'basil', 'parsley', 'cilantro'],
@@ -62,9 +64,9 @@ class IngredientCategorizationService
             return $commonTemplate->category;
         }
 
-        foreach ($this->categoryKeywords as $categoryValue => $keywords) {
+        foreach (self::CATEGORY_KEYWORDS as $categoryValue => $keywords) {
             foreach ($keywords as $keyword) {
-                if (str_contains($normalized, $keyword)) {
+                if (preg_match('/\b'.preg_quote($keyword, '/').'(?:e?s)?\b/', $normalized) === 1) {
                     return IngredientCategory::from($categoryValue);
                 }
             }

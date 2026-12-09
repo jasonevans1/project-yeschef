@@ -186,7 +186,7 @@ dataset('keyword categories', function () {
 it('categorizes by keyword', function (string $keyword, string $category) {
     $service = new IngredientCategorizationService;
 
-    expect($service->resolve('Zz'.strtoupper($keyword), 0))->toBe(IngredientCategory::from($category));
+    expect($service->resolve('Zz '.strtoupper($keyword), 0))->toBe(IngredientCategory::from($category));
 })->with('keyword categories');
 
 it('treats user id 1 as a real user and still skips lookup for zero and negative ids', function () {
@@ -237,3 +237,21 @@ it('never matches a user template stored under user id zero when resolving with 
     expect((new IngredientCategorizationService)->resolve('zyzzyva extract', 0))->toBe(IngredientCategory::OTHER)
         ->and((new IngredientCategorizationService)->resolve('zyzzyva extract'))->toBe(IngredientCategory::OTHER);
 });
+
+it('matches keywords as whole words, not inside other words', function (string $name, IngredientCategory $category) {
+    expect((new IngredientCategorizationService)->resolve($name, 0))->toBe($category);
+})->with([
+    'steak is not tea' => ['ribeye steak', IngredientCategory::MEAT],
+    'drumstick is not rum' => ['chicken drumstick', IngredientCategory::MEAT],
+    'rolled is not roll' => ['rolled oats', IngredientCategory::OTHER],
+    'bunch is not bun' => ['bunch of kale', IngredientCategory::OTHER],
+]);
+
+it('matches plural forms of keywords', function (string $name, IngredientCategory $category) {
+    expect((new IngredientCategorizationService)->resolve($name, 0))->toBe($category);
+})->with([
+    'tomatoes' => ['cherry tomatoes', IngredientCategory::PRODUCE],
+    'potatoes' => ['russet potatoes', IngredientCategory::PRODUCE],
+    'buns' => ['hamburger buns', IngredientCategory::BAKERY],
+    'onions' => ['yellow onions', IngredientCategory::PRODUCE],
+]);
