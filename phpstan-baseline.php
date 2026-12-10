@@ -632,42 +632,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/app/Models/RecipeIngredient.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\User\\:\\:groceryLists\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\HasMany does not specify its types\\: TRelatedModel, TDeclaringModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/User.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\User\\:\\:incomingShares\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\HasMany does not specify its types\\: TRelatedModel, TDeclaringModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/User.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\User\\:\\:itemTemplates\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\HasMany does not specify its types\\: TRelatedModel, TDeclaringModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/User.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\User\\:\\:mealPlans\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\HasMany does not specify its types\\: TRelatedModel, TDeclaringModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/User.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\User\\:\\:outgoingShares\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\HasMany does not specify its types\\: TRelatedModel, TDeclaringModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/User.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\User\\:\\:recipes\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\HasMany does not specify its types\\: TRelatedModel, TDeclaringModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/User.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Class App\\\\Models\\\\UserItemTemplate uses generic trait Illuminate\\\\Database\\\\Eloquent\\\\Factories\\\\HasFactory but does not specify its types\\: TFactory$#',
 	'identifier' => 'missingType.generics',
 	'count' => 1,

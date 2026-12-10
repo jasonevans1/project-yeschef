@@ -56,6 +56,8 @@ class User extends Authenticatable
 
     /**
      * Get the user's personal recipes
+     *
+     * @return HasMany<Recipe, $this>
      */
     public function recipes(): HasMany
     {
@@ -64,6 +66,8 @@ class User extends Authenticatable
 
     /**
      * Get the user's meal plans
+     *
+     * @return HasMany<MealPlan, $this>
      */
     public function mealPlans(): HasMany
     {
@@ -72,6 +76,8 @@ class User extends Authenticatable
 
     /**
      * Get the user's grocery lists
+     *
+     * @return HasMany<GroceryList, $this>
      */
     public function groceryLists(): HasMany
     {
@@ -80,6 +86,8 @@ class User extends Authenticatable
 
     /**
      * Get the user's item templates (personal autocomplete history)
+     *
+     * @return HasMany<UserItemTemplate, $this>
      */
     public function itemTemplates(): HasMany
     {
@@ -88,6 +96,8 @@ class User extends Authenticatable
 
     /**
      * Get shares this user has created (as owner)
+     *
+     * @return HasMany<ContentShare, $this>
      */
     public function outgoingShares(): HasMany
     {
@@ -96,6 +106,8 @@ class User extends Authenticatable
 
     /**
      * Get shares this user has received (as recipient)
+     *
+     * @return HasMany<ContentShare, $this>
      */
     public function incomingShares(): HasMany
     {
