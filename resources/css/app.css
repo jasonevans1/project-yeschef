@@ -39,6 +39,23 @@
     --color-accent-content: #06377e;
     --color-accent-foreground: #ffffff;
     --color-gold: #a4842f;
+
+    --color-cobalt-200: #b9d2ff;
+    --color-cobalt-400: #2f63e0;
+    --color-cobalt-500: #1f4fd1;
+    --color-cobalt-700: #123aa8;
+    --color-cobalt-800: #0d2a7a;
+    --color-cobalt-900: #0b1f63;
+}
+
+/* Landing page: cool blue-tinted neutrals in light mode */
+html:not(.dark) .theme-cobalt {
+    --color-zinc-100: #eef3fc;
+    --color-zinc-200: #dbe3f4;
+    --color-zinc-300: #bccaea;
+    --color-zinc-400: #8a98b8;
+    --color-zinc-600: #4a5a80;
+    --color-zinc-900: #0b1a3f;
 }
 
 @layer theme {
