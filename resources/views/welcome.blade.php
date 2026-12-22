@@ -1,112 +1,252 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>YesChef - Plan your meals, simplify your shopping</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.head', ['title' => 'Plan your meals, simplify your shopping'])
 </head>
-<body class="antialiased bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100">
-    <!-- Hero Section -->
-    <section class="min-h-screen flex flex-col items-center justify-center px-6 py-12">
-        <div class="max-w-4xl mx-auto text-center">
-            <!-- Logo -->
-            <div class="mb-8 flex justify-center">
-                <x-app-logo-icon class="size-24 fill-current text-zinc-900 dark:text-zinc-100" />
-            </div>
-
-            <!-- Heading -->
-            <h1 class="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-zinc-900 to-zinc-600 dark:from-zinc-100 dark:to-zinc-400 bg-clip-text text-transparent">
-                Plan your meals,<br>simplify your shopping
-            </h1>
-
-            <!-- Subtitle -->
-            <p class="text-xl md:text-2xl text-zinc-600 dark:text-zinc-400 mb-12 max-w-2xl mx-auto">
-                YesChef helps you organize recipes, plan your weekly meals, and generate smart grocery lists—all in one place.
-            </p>
-
-            <!-- CTAs -->
-            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="{{ route('register') }}" class="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 rounded-lg hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors shadow-lg hover:shadow-xl">
+<body class="theme-cobalt antialiased bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100">
+    <header class="sticky top-0 z-10 bg-cobalt-800 border-b border-white/10 text-white">
+        <div class="max-w-6xl mx-auto px-6 h-18 flex items-center gap-10">
+            <a href="{{ route('home') }}" class="flex items-center gap-2 text-xl font-bold">
+                <x-app-logo-icon class="size-8 fill-current" />
+                {{ config('app.name') }}
+            </a>
+            <nav class="hidden md:flex gap-7 text-sm font-medium text-white/75">
+                <a href="#how-it-works" class="hover:text-white">How It Works</a>
+                <a href="#features" class="hover:text-white">Features</a>
+            </nav>
+            <div class="ms-auto flex items-center gap-5">
+                <a href="{{ route('login') }}" class="text-sm font-semibold">Log In</a>
+                <a href="{{ route('register') }}" class="inline-flex items-center px-4 py-2.5 text-sm font-semibold text-cobalt-800 bg-white rounded-lg hover:bg-zinc-100 transition-colors">
                     Get Started
-                    <svg xmlns="http://www.w3.org/2000/svg" class="ml-2 size-5" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
-                    </svg>
                 </a>
-                <a href="{{ route('login') }}" class="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-zinc-900 dark:text-zinc-100 bg-white dark:bg-zinc-800 border-2 border-zinc-200 dark:border-zinc-700 rounded-lg hover:border-zinc-300 dark:hover:border-zinc-600 transition-colors">
-                    Log In
+            </div>
+        </div>
+    </header>
+
+    <section class="relative overflow-hidden bg-linear-to-b from-cobalt-800 via-cobalt-700 via-55% to-cobalt-900 text-white py-20 lg:pb-24">
+        <div class="absolute inset-0 bg-radial-[ellipse_60%_80%_at_78%_40%] from-cobalt-400 to-transparent to-70%"></div>
+        <div class="hidden lg:block absolute inset-y-0 left-[53.5%] w-[3px] bg-linear-to-b from-transparent via-cobalt-200/50 to-transparent shadow-[0_0_24px_6px] shadow-cobalt-200/25"></div>
+
+        <div class="relative max-w-6xl mx-auto px-6 grid lg:grid-cols-[580px_1fr] gap-10 items-center">
+            <div>
+                <h1 class="text-5xl lg:text-[52px] lg:leading-[58px] font-bold tracking-tight mb-5 bg-linear-to-r from-white to-cobalt-200 bg-clip-text text-transparent">
+                    Plan your meals,<br>simplify your shopping
+                </h1>
+                <p class="text-lg leading-[30px] text-white/75 mb-9 max-w-[480px]">
+                    YesChef helps you organize recipes, plan your weekly meals, and generate smart grocery lists—all in one place.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 sm:items-center">
+                    <a href="{{ route('register') }}" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-lg font-semibold text-cobalt-800 bg-white rounded-lg hover:bg-zinc-100 transition-colors shadow-lg hover:shadow-xl">
+                        Get Started
+                        <flux:icon.arrow-right variant="mini" />
+                    </a>
+                    <a href="#how-it-works" class="inline-flex items-center justify-center px-7 py-3.5 text-lg font-semibold border-2 border-white/35 rounded-lg hover:border-white/60 transition-colors">
+                        See How It Works
+                    </a>
+                </div>
+            </div>
+
+            <div class="hidden lg:block relative h-[440px] text-zinc-900 dark:text-zinc-100" aria-hidden="true">
+                <div class="absolute left-0 top-0 w-[470px] p-5 rounded-xl bg-zinc-100 dark:bg-zinc-800 ring-1 ring-white/15 shadow-2xl">
+                    <div class="flex justify-between items-baseline mb-3.5">
+                        <span class="font-semibold">This Week</span>
+                        <span class="text-xs font-medium text-zinc-600 dark:text-zinc-400">Oct 21 – Oct 27</span>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        @foreach ([
+                            ['Mon', 21, 'Lemon Garlic Chicken Thighs', 'Dinner · 4 servings', 'Imported', 'blue'],
+                            ['Tue', 22, 'Sheet Pan Gnocchi with Peppers', 'Dinner · 4 servings', 'Vegetarian', 'sky'],
+                            ['Wed', 23, 'Overnight Oats with Berries', 'Breakfast · 2 servings', 'Make Ahead', 'amber'],
+                            ['Thu', 24, 'Thai Red Curry with Shrimp', 'Dinner · 4 servings', 'Family Favorite', 'indigo'],
+                        ] as [$day, $date, $meal, $detail, $tag, $color])
+                            <div class="grid grid-cols-[52px_1fr] gap-3 items-center px-3 py-2.5 bg-white dark:bg-zinc-900 rounded-lg shadow">
+                                <div class="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                                    {{ $day }}
+                                    <span class="block text-lg/6 font-semibold text-zinc-900 dark:text-zinc-100">{{ $date }}</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="flex-1 min-w-0">
+                                        <div class="text-sm font-semibold truncate">{{ $meal }}</div>
+                                        <div class="text-xs text-zinc-600 dark:text-zinc-400">{{ $detail }}</div>
+                                    </div>
+                                    <flux:badge size="sm" :color="$color">{{ $tag }}</flux:badge>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                <div class="absolute right-0 bottom-0 w-62 p-4.5 bg-white dark:bg-zinc-900 dark:ring-1 dark:ring-zinc-700 rounded-xl shadow-2xl">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-semibold">Grocery List</span>
+                        <flux:badge size="sm" color="sky">Shared</flux:badge>
+                    </div>
+                    <div class="text-xs text-zinc-600 dark:text-zinc-400 mb-3">5/12 items · from this week's plan</div>
+                    <div class="h-1 rounded-full bg-zinc-200 dark:bg-zinc-700 mb-3 overflow-hidden">
+                        <div class="h-full w-[42%] bg-cobalt-500"></div>
+                    </div>
+                    @foreach ([
+                        'Produce' => [['Lemons', '3', true], ['Red bell peppers', '2', false], ['Fresh basil', '1 bunch', false]],
+                        'Meat & Seafood' => [['Chicken thighs', '2 lb', true], ['Shrimp, peeled', '1 lb', false]],
+                    ] as $category => $items)
+                        <div class="mt-2.5 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">{{ $category }}</div>
+                        @foreach ($items as [$item, $quantity, $isChecked])
+                            <div @class(['flex items-center gap-2.5 py-1 text-sm', 'text-zinc-400 line-through' => $isChecked])>
+                                <span @class([
+                                    'size-4 shrink-0 grid place-items-center rounded border-[1.5px]',
+                                    'bg-cobalt-500 border-cobalt-500 text-white' => $isChecked,
+                                    'border-zinc-300 dark:border-zinc-600' => ! $isChecked,
+                                ])>
+                                    @if ($isChecked)
+                                        <flux:icon.check variant="micro" class="size-3" />
+                                    @endif
+                                </span>
+                                {{ $item }}
+                                <span class="ms-auto text-xs text-zinc-400">{{ $quantity }}</span>
+                            </div>
+                        @endforeach
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="py-24 bg-zinc-100 dark:bg-zinc-800/50 scroll-mt-18">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-3xl mx-auto mb-14 text-center">
+                <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-cobalt-500 dark:text-cobalt-200">How It Works</p>
+                <h2 class="mb-4 text-3xl md:text-4xl font-bold tracking-tight">From recipe to shopping cart in three steps</h2>
+                <p class="max-w-150 mx-auto text-lg text-zinc-600 dark:text-zinc-400">
+                    Your recipes feed your meal plan, and your meal plan builds your grocery list. No retyping, no forgotten ingredients.
+                </p>
+            </div>
+
+            <div class="relative grid md:grid-cols-3 gap-8">
+                @foreach (['left-[calc((100%-4rem)/3)]', 'left-[calc((100%-4rem)*2/3+2rem)]'] as $position)
+                    <div class="hidden md:grid absolute top-14 z-10 size-8 place-items-center rounded-full bg-white dark:bg-zinc-900 ring-1 ring-zinc-200 dark:ring-zinc-700 text-zinc-600 dark:text-zinc-400 {{ $position }}">
+                        <flux:icon.arrow-right variant="micro" />
+                    </div>
+                @endforeach
+
+                @php
+                    $steps = [
+                        ['book-open', 'bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400', 'Save Your Recipes', 'Import from any URL or write your own. Ingredients come in with precise measurements, ready to scale.'],
+                        ['calendar', 'bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-400', 'Plan Your Week', 'Drop recipes onto days and meals. Adjust servings per meal and add notes for the variations you like.'],
+                        ['shopping-bag', 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400', 'Shop From One List', 'Your grocery list builds itself from the plan, grouped by category, so you check items off aisle by aisle.'],
+                    ];
+                @endphp
+
+                @foreach ($steps as [$icon, $tile, $title, $body])
+                    <div class="flex flex-col p-8 bg-white dark:bg-zinc-900 rounded-xl shadow-sm">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="size-12 grid place-items-center rounded-lg {{ $tile }}">
+                                <flux:icon :name="$icon" />
+                            </div>
+                            <span class="text-sm font-semibold text-zinc-400">Step {{ $loop->iteration }}</span>
+                        </div>
+                        <h3 class="mb-2 text-xl font-semibold">{{ $title }}</h3>
+                        <p class="mb-6 text-zinc-600 dark:text-zinc-400">{{ $body }}</p>
+
+                        <div class="mt-auto h-33 p-3.5 flex flex-col justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800 text-sm">
+                            @switch($loop->iteration)
+                                @case(1)
+                                    <div class="flex items-center gap-2 h-9 px-2.5 mb-2.5 rounded-lg bg-white dark:bg-zinc-900 ring-1 ring-zinc-200 dark:ring-zinc-700 text-zinc-600 dark:text-zinc-400">
+                                        <flux:icon.link variant="micro" class="size-3.5 shrink-0" />
+                                        <span class="truncate">seriouseats.com/lemon-garlic-chicken</span>
+                                    </div>
+                                    @foreach (['Chicken thighs' => '2 lb', 'Lemons' => '3', 'Garlic cloves' => '6'] as $ingredient => $amount)
+                                        <div class="flex justify-between py-1"><span>{{ $ingredient }}</span><span class="text-zinc-600 dark:text-zinc-400">{{ $amount }}</span></div>
+                                    @endforeach
+                                    @break
+                                @case(2)
+                                    <div class="grid grid-cols-7 gap-1">
+                                        @foreach (['Mon' => true, 'Tue' => true, 'Wed' => true, 'Thu' => true, 'Fri' => false, 'Sat' => true, 'Sun' => false] as $day => $isPlanned)
+                                            <div @class([
+                                                'h-11 p-1 rounded-md text-center text-xs',
+                                                'bg-blue-100 text-blue-800 font-semibold dark:bg-blue-900/30 dark:text-blue-300' => $isPlanned,
+                                                'bg-white text-zinc-400 ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-zinc-700' => ! $isPlanned,
+                                            ])>{{ $day }}</div>
+                                        @endforeach
+                                    </div>
+                                    <div class="flex justify-between pt-2.5"><span>5 meals planned</span><span class="text-zinc-600 dark:text-zinc-400">18 servings</span></div>
+                                    @break
+                                @default
+                                    @foreach (['Produce' => 6, 'Meat & Seafood' => 3, 'Pantry' => 3] as $category => $count)
+                                        <div class="flex justify-between py-1"><span>{{ $category }}</span><span class="text-zinc-600 dark:text-zinc-400">{{ $count }} items</span></div>
+                                    @endforeach
+                            @endswitch
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            <div id="features" class="mt-14 pt-10 border-t border-zinc-200 dark:border-zinc-700 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 scroll-mt-18">
+                @foreach ([
+                    ['share', 'bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400', 'Share With Family', "Send your list as a link to whoever's shopping."],
+                    ['document-arrow-down', 'bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400', 'Export as PDF', 'Print a tidy list or plan for the fridge door.'],
+                    ['scale', 'bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-400', 'Scale Any Recipe', 'Change servings and every measurement adjusts.'],
+                    ['sparkles', 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400', 'Smart Autocomplete', 'Add extras to your list in a few keystrokes.'],
+                ] as [$icon, $tile, $title, $body])
+                    <div class="flex gap-3.5 items-start">
+                        <div class="size-9 shrink-0 grid place-items-center rounded-lg {{ $tile }}">
+                            <flux:icon :name="$icon" variant="mini" />
+                        </div>
+                        <div>
+                            <h3 class="mb-1 font-semibold">{{ $title }}</h3>
+                            <p class="text-sm leading-6 text-zinc-600 dark:text-zinc-400">{{ $body }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="p-10 md:p-16 flex flex-col md:flex-row md:items-center justify-between gap-10 rounded-xl bg-cobalt-500 text-white">
+                <div>
+                    <h2 class="mb-3 text-3xl md:text-4xl font-bold tracking-tight">Plan next week in ten minutes</h2>
+                    <p class="text-lg text-white/70">Start with one recipe. YesChef handles the plan and the list.</p>
+                </div>
+                <a href="{{ route('register') }}" class="inline-flex shrink-0 items-center justify-center gap-2 px-7 py-3.5 text-lg font-semibold text-cobalt-500 bg-white rounded-lg hover:bg-zinc-100 transition-colors">
+                    Get Started
+                    <flux:icon.arrow-right variant="mini" />
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="py-20 px-6 bg-zinc-50 dark:bg-zinc-800/50">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">
-                Everything you need for meal planning
-            </h2>
-
-            <div class="grid md:grid-cols-2 gap-8">
-                <!-- Feature 1: Recipe Management -->
-                <div class="bg-white dark:bg-zinc-800 rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
-                    <div class="size-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="size-6 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Recipe Management</h3>
-                    <p class="text-zinc-600 dark:text-zinc-400">
-                        Import recipes from any URL or create your own. Organize ingredients with precise measurements and easily adjust serving sizes.
-                    </p>
+    <footer class="pt-14 pb-10 border-t border-zinc-200 dark:border-zinc-700">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr] gap-8 pb-10">
+                <div class="col-span-2 md:col-span-1">
+                    <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-xl font-bold">
+                        <x-app-logo-icon class="size-8 fill-current" />
+                        {{ config('app.name') }}
+                    </a>
+                    <p class="mt-3 max-w-75 text-zinc-600 dark:text-zinc-400">Recipes, meal plans and grocery lists, all in one place.</p>
                 </div>
-
-                <!-- Feature 2: Meal Planning -->
-                <div class="bg-white dark:bg-zinc-800 rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
-                    <div class="size-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="size-6 text-green-600 dark:text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
+                @foreach ([
+                    'Product' => ['How It Works' => '#how-it-works', 'Features' => '#features'],
+                    'Account' => ['Get Started' => route('register'), 'Log In' => route('login')],
+                ] as $heading => $links)
+                    <div class="text-sm">
+                        <h3 class="mb-3.5 font-semibold">{{ $heading }}</h3>
+                        <ul class="flex flex-col gap-2.5 text-zinc-600 dark:text-zinc-400">
+                            @foreach ($links as $label => $href)
+                                <li><a href="{{ $href }}" class="hover:text-zinc-900 dark:hover:text-white">{{ $label }}</a></li>
+                            @endforeach
+                        </ul>
                     </div>
-                    <h3 class="text-xl font-semibold mb-3">Meal Planning</h3>
-                    <p class="text-zinc-600 dark:text-zinc-400">
-                        Plan your week by assigning recipes to specific dates and meal types. Adjust servings per meal and add custom notes for variations.
-                    </p>
-                </div>
-
-                <!-- Feature 3: Smart Grocery Lists -->
-                <div class="bg-white dark:bg-zinc-800 rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
-                    <div class="size-12 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="size-6 text-purple-600 dark:text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Smart Grocery Lists</h3>
-                    <p class="text-zinc-600 dark:text-zinc-400">
-                        Auto-generate shopping lists from your meal plans with intelligent autocomplete. Track purchases and organize items by category.
-                    </p>
-                </div>
-
-                <!-- Feature 4: Share & Export -->
-                <div class="bg-white dark:bg-zinc-800 rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
-                    <div class="size-12 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="size-6 text-orange-600 dark:text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Share & Export</h3>
-                    <p class="text-zinc-600 dark:text-zinc-400">
-                        Share grocery lists with family members via links or export them as PDF for easy printing. Keep everyone on the same page.
-                    </p>
-                </div>
+                @endforeach
+            </div>
+            <div class="flex justify-between pt-6 border-t border-zinc-200 dark:border-zinc-700 text-sm text-zinc-600 dark:text-zinc-400">
+                <span>&copy; {{ date('Y') }} YesChef. All rights reserved.</span>
+                <span>Made for home cooks</span>
             </div>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-8 px-6 text-center text-zinc-600 dark:text-zinc-400">
-        <p>&copy; {{ date('Y') }} YesChef. All rights reserved.</p>
     </footer>
+
+    @fluxScripts
 </body>
 </html>
