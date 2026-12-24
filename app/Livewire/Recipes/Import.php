@@ -43,7 +43,7 @@ class Import extends Component
             return;
         }
 
-        RateLimiter::hit($rateLimitKey, config('recipe-import.rate_limit.decay_seconds'));
+        RateLimiter::increment($rateLimitKey, config('recipe-import.rate_limit.decay_seconds'));
 
         try {
             $recipeData = $importService->fetchAndParse($this->url);
@@ -93,7 +93,7 @@ class Import extends Component
             return;
         }
 
-        RateLimiter::hit($rateLimitKey, config('recipe-import.rate_limit.decay_seconds'));
+        RateLimiter::increment($rateLimitKey, config('recipe-import.rate_limit.decay_seconds'));
 
         try {
             $json = $this->recipeFile->get();

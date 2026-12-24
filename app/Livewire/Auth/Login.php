@@ -63,7 +63,7 @@ class Login extends Component
         $user = Auth::getProvider()->retrieveByCredentials(['email' => $this->email, 'password' => $this->password]);
 
         if (! $user || ! Auth::getProvider()->validateCredentials($user, ['password' => $this->password])) {
-            RateLimiter::hit($this->throttleKey());
+            RateLimiter::increment($this->throttleKey());
 
             throw ValidationException::withMessages([
                 'email' => __('auth.failed'),
