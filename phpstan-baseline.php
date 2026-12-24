@@ -170,7 +170,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/app/Livewire/GroceryLists/Show.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$recipe\\.$#',
+	'message' => '#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$recipeIngredients\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/app/Livewire/GroceryLists/Show.php',
@@ -248,27 +248,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/app/Livewire/MealPlans/Show.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$date\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/app/Livewire/MealPlans/Show.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$meal_type\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/app/Livewire/MealPlans/Show.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$value on string\\.$#',
 	'identifier' => 'property.nonObject',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/app/Livewire/MealPlans/Show.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method format\\(\\) on string\\.$#',
 	'identifier' => 'method.nonObject',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/app/Livewire/MealPlans/Show.php',
 ];
 $ignoreErrors[] = [
@@ -476,66 +464,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/app/Models/MealAssignment.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Class App\\\\Models\\\\MealPlan uses generic trait Illuminate\\\\Database\\\\Eloquent\\\\Factories\\\\HasFactory but does not specify its types\\: TFactory$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/MealPlan.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\MealPlan\\:\\:contentShares\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\MorphMany does not specify its types\\: TRelatedModel, TDeclaringModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/MealPlan.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\MealPlan\\:\\:getDurationDaysAttribute\\(\\) should return int but returns float\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/MealPlan.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\MealPlan\\:\\:groceryList\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\HasOne does not specify its types\\: TRelatedModel, TDeclaringModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/MealPlan.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\MealPlan\\:\\:mealAssignments\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\HasMany does not specify its types\\: TRelatedModel, TDeclaringModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/MealPlan.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\MealPlan\\:\\:mealPlanNotes\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\HasMany does not specify its types\\: TRelatedModel, TDeclaringModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/MealPlan.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\MealPlan\\:\\:recipes\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\BelongsToMany does not specify its types\\: TRelatedModel, TDeclaringModel, TPivotModel, TAccessor \\(2\\-4 required\\)$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/MealPlan.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\MealPlan\\:\\:scopeAccessibleBy\\(\\) has parameter \\$query with generic class Illuminate\\\\Database\\\\Eloquent\\\\Builder but does not specify its types\\: TModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/MealPlan.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\MealPlan\\:\\:scopeAccessibleBy\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Builder does not specify its types\\: TModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/MealPlan.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\MealPlan\\:\\:user\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\BelongsTo does not specify its types\\: TRelatedModel, TDeclaringModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/MealPlan.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method App\\\\Models\\\\MealPlanNote\\:\\:mealPlan\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\BelongsTo does not specify its types\\: TRelatedModel, TDeclaringModel$#',
 	'identifier' => 'missingType.generics',
 	'count' => 1,
@@ -578,7 +506,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/app/Observers/GroceryItemObserver.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$recipe\\.$#',
+	'message' => '#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/app/Services/GroceryListGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$recipeIngredients\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/app/Services/GroceryListGenerator.php',
@@ -770,7 +704,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/database/seeders/DevelopmentSeeder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$recipeIngredients\\.$#',
+	'message' => '#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$name\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/database/seeders/DevelopmentSeeder.php',

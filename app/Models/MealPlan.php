@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\MealPlanFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,9 +11,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 
 class MealPlan extends Model
 {
+    /** @use HasFactory<MealPlanFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -30,31 +33,49 @@ class MealPlan extends Model
 
     // Relationships
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * @return HasMany<MealAssignment, $this>
+     */
     public function mealAssignments(): HasMany
     {
         return $this->hasMany(MealAssignment::class);
     }
 
+    /**
+     * @return HasMany<MealPlanNote, $this>
+     */
     public function mealPlanNotes(): HasMany
     {
         return $this->hasMany(MealPlanNote::class);
     }
 
+    /**
+     * @return HasOne<GroceryList, $this>
+     */
     public function groceryList(): HasOne
     {
         return $this->hasOne(GroceryList::class);
     }
 
+    /**
+     * @return MorphMany<ContentShare, $this>
+     */
     public function contentShares(): MorphMany
     {
         return $this->morphMany(ContentShare::class, 'shareable');
     }
 
+    /**
+     * @return BelongsToMany<Recipe, $this, Pivot, 'pivot'>
+     */
     public function recipes(): BelongsToMany
     {
         return $this->belongsToMany(Recipe::class, 'meal_assignments')
@@ -64,6 +85,10 @@ class MealPlan extends Model
 
     // Scopes
 
+    /**
+     * @param  Builder<self>  $query
+     * @return Builder<self>
+     */
     public function scopeAccessibleBy(Builder $query, User $user): Builder
     {
         return $query->where(function ($q) use ($user) {
@@ -85,7 +110,7 @@ class MealPlan extends Model
 
     public function getDurationDaysAttribute(): int
     {
-        return $this->start_date->diffInDays($this->end_date) + 1;
+        return (int) ($this->start_date->diffInDays($this->end_date) + 1);
     }
 
     public function getIsActiveAttribute(): bool
