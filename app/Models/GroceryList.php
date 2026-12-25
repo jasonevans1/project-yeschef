@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\GroceryListFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,6 +13,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class GroceryList extends Model
 {
+    /** @use HasFactory<GroceryListFactory> */
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
@@ -45,21 +47,33 @@ class GroceryList extends Model
 
     // Relationships
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * @return BelongsTo<MealPlan, $this>
+     */
     public function mealPlan(): BelongsTo
     {
         return $this->belongsTo(MealPlan::class);
     }
 
+    /**
+     * @return HasMany<GroceryItem, $this>
+     */
     public function groceryItems(): HasMany
     {
         return $this->hasMany(GroceryItem::class);
     }
 
+    /**
+     * @return MorphMany<ContentShare, $this>
+     */
     public function contentShares(): MorphMany
     {
         return $this->morphMany(ContentShare::class, 'shareable');
@@ -67,6 +81,10 @@ class GroceryList extends Model
 
     // Scopes
 
+    /**
+     * @param  Builder<self>  $query
+     * @return Builder<self>
+     */
     public function scopeAccessibleBy(Builder $query, User $user): Builder
     {
         return $query->where(function ($q) use ($user) {

@@ -26,12 +26,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/app/Http/Controllers/GroceryItemController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Http/Controllers/GroceryListController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 1,
@@ -134,12 +128,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/app/Livewire/GroceryLists/Create.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Livewire/GroceryLists/Export.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 1,
@@ -158,26 +146,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/app/Livewire/GroceryLists/Index.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$category\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Livewire/GroceryLists/Show.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/app/Livewire/GroceryLists/Show.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$recipeIngredients\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/app/Livewire/GroceryLists/Show.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unable to resolve the template type TGroupKey in call to method Illuminate\\\\Support\\\\Collection\\<int,Illuminate\\\\Database\\\\Eloquent\\\\Model\\>\\:\\:groupBy\\(\\)$#',
-	'identifier' => 'argument.templateType',
+	'message' => '#^Method App\\\\Livewire\\\\GroceryLists\\\\Show\\:\\:getItemsByCategoryProperty\\(\\) should return Illuminate\\\\Support\\\\Collection\\<int\\|string, Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, Illuminate\\\\Database\\\\Eloquent\\\\Model\\>\\> but returns Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<\\(int\\|string\\), Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\GroceryItem\\>\\>\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/app/Livewire/GroceryLists/Show.php',
 ];
@@ -386,48 +362,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/app/Models/GroceryItem.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Class App\\\\Models\\\\GroceryList uses generic trait Illuminate\\\\Database\\\\Eloquent\\\\Factories\\\\HasFactory but does not specify its types\\: TFactory$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/GroceryList.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\GroceryList\\:\\:contentShares\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\MorphMany does not specify its types\\: TRelatedModel, TDeclaringModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/GroceryList.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\GroceryList\\:\\:groceryItems\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\HasMany does not specify its types\\: TRelatedModel, TDeclaringModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/GroceryList.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\GroceryList\\:\\:mealPlan\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\BelongsTo does not specify its types\\: TRelatedModel, TDeclaringModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/GroceryList.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\GroceryList\\:\\:scopeAccessibleBy\\(\\) has parameter \\$query with generic class Illuminate\\\\Database\\\\Eloquent\\\\Builder but does not specify its types\\: TModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/GroceryList.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\GroceryList\\:\\:scopeAccessibleBy\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Builder does not specify its types\\: TModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/GroceryList.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Models\\\\GroceryList\\:\\:user\\(\\) return type with generic class Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\BelongsTo does not specify its types\\: TRelatedModel, TDeclaringModel$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Models/GroceryList.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Class App\\\\Models\\\\Ingredient uses generic trait Illuminate\\\\Database\\\\Eloquent\\\\Factories\\\\HasFactory but does not specify its types\\: TFactory$#',
 	'identifier' => 'missingType.generics',
 	'count' => 1,
@@ -514,12 +448,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$recipeIngredients\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Services/GroceryListGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\HasMany\\:\\:withTrashed\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/app/Services/GroceryListGenerator.php',
 ];
