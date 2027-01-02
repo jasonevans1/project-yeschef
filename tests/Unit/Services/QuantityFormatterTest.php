@@ -78,6 +78,8 @@ it('parses quantity strings to floats', function (string $input, float $expected
     'mixed number' => ['2 1/4', 2.25],
     'decimal' => ['1.25', 1.25],
     'trailing null byte is trimmed' => ["2\0", 2.0],
+    'null byte before a unicode fraction is trimmed' => ["1\0½", 1.5],
+    'null byte before a denominator is trimmed' => ["1/\0".'2', 0.5],
 ]);
 
 it('returns null for input that is not a quantity', function (?string $input) {
@@ -94,6 +96,7 @@ it('returns null for input that is not a quantity', function (?string $input) {
     'non-numeric numerator in a mixed number' => ['1 a/2'],
     'non-numeric whole part' => ['a 1/2'],
     'too many numbers before the slash' => ['1 2 1/2'],
+    'more than one slash' => ['1/2/3'],
     'text after an ascii fraction' => ['1/2 cup'],
     'text before a unicode fraction' => ['about ½'],
     'text before a unicode mixed number' => ['about 1½'],
